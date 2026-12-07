@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { asset } from '../util'
 import { entrar, redefinirSenha } from '../data'
 
 const MENSAGENS = {
@@ -40,12 +41,12 @@ export default function Login({ erroPerfil }) {
     <div className="login">
       <div className="login-arte" aria-hidden="true">
         <div className="login-polaroid">
-          <div className="login-foto"><img src="/simbolo-interpet.png" alt="" /></div>
+          <div className="login-foto"><img src={asset('simbolo-interpet.png')} alt="" /></div>
           <span>Para sempre no coração</span>
         </div>
       </div>
       <form className="login-card" onSubmit={aoEnviar}>
-        <img src="/logo-interpet.svg" alt="Interpet" className="login-logo" width="160" height="50" />
+        <img src={asset('logo-interpet.svg')} alt="Interpet" className="login-logo" width="160" height="50" />
         <h1>Pedidos do Anjinho</h1>
         <p className="muted">Entre com o e-mail e a senha que você recebeu da Interpet.</p>
         <label className="campo">

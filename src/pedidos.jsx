@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { useAuth } from './auth'
 import { observarPedidos } from './data'
+import { asset } from './util'
 import { podeProduzir } from './constants'
 
 const Ctx = createContext(null)
@@ -47,7 +48,7 @@ export function PedidosProvider({ children }) {
     setAvisos((a) => [...a.filter((x) => x.id !== id), { id, titulo, texto }])
     setTimeout(() => setAvisos((a) => a.filter((x) => x.id !== id)), 8000)
     if ('Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(`${titulo} · Anjinho`, { body: texto, icon: '/icon-512.png' }) } catch { /* alguns celulares não permitem */ }
+      try { new Notification(`${titulo} · Anjinho`, { body: texto, icon: asset('icon-512.png') }) } catch { /* alguns celulares não permitem */ }
     }
   }
 

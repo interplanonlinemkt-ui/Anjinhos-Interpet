@@ -4,6 +4,7 @@ import { useAuth } from '../auth'
 import { PedidosProvider, usePedidos } from '../pedidos'
 import { sair } from '../data'
 import { PAPEIS } from '../constants'
+import { asset } from '../util'
 import Icon from './Icon'
 
 function Avisos() {
@@ -40,8 +41,8 @@ function SinoNotificacao() {
 function Marca() {
   return (
     <>
-      <img src="/logo-interpet.svg" alt="Interpet" className="logo-interpet" width="134" height="42" />
-      <img src="/icon-512.png" alt="Interpet" className="logo-icone" width="36" height="36" />
+      <img src={asset('logo-interpet.svg')} alt="Interpet" className="logo-interpet" width="134" height="42" />
+      <img src={asset('icon-512.png')} alt="Interpet" className="logo-icone" width="36" height="36" />
     </>
   )
 }

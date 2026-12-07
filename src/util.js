@@ -1,3 +1,7 @@
+// Caminho de um arquivo da pasta public/, respeitando a subpasta do site
+// (no GitHub Pages o site fica em /nome-do-repo/).
+export const asset = (nome) => `${import.meta.env.BASE_URL}${nome}`
+
 const toDate = (t) => (t?.toDate ? t.toDate() : t instanceof Date ? t : t ? new Date(t) : null)
 
 export function dataHora(t) {
