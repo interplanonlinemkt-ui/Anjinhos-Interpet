@@ -96,6 +96,7 @@ button { cursor: pointer; }
   display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 0;
   background: transparent; color: var(--ip-muted);
 }
+.icon-btn.som-on { color: var(--ip-teal-deep); }
 .icon-btn:hover { background: var(--ip-lilac-soft); color: var(--ip-lilac-darker); }
 .link { background: none; border: 0; color: var(--ip-lilac-deep); font-weight: 500; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
 .voltar {
@@ -424,7 +425,9 @@ button.resumo-item:hover, .resumo-item.ativo { border-color: var(--st); border-l
   h1 { font-size: 24px; }
   .hide-sm { display: none !important; }
   .topo-in { padding: 8px 14px; gap: 10px; }
-  .marca small, .marca-sep { display: none; }
+  .marca small, .marca-sep, .marca span { display: none; }
+  .usuario { gap: 4px; }
+  .menu { gap: 2px; }
   .logo-interpet { display: none; }
   .logo-icone { display: block; }
   :root { --ip-header-h: 64px; }

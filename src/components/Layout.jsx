@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { PedidosProvider, usePedidos } from '../pedidos'
@@ -6,6 +6,7 @@ import { sair } from '../data'
 import { PAPEIS } from '../constants'
 import { asset } from '../util'
 import Icon from './Icon'
+import { somLigado, definirSom, prepararSom, tocarAviso } from '../som'
 
 function Avisos() {
   const { avisos, fecharAviso } = usePedidos()
@@ -24,6 +25,24 @@ function Avisos() {
         </div>
       ))}
     </div>
+  )
+}
+
+function BotaoSom() {
+  const [ligado, setLigado] = useState(somLigado)
+  useEffect(() => prepararSom(), [])
+  function alternar() {
+    const novo = !ligado
+    setLigado(novo)
+    definirSom(novo)
+    if (novo) setTimeout(() => tocarAviso(true), 50) // toca uma vez para confirmar
+  }
+  return (
+    <button className={`icon-btn ${ligado ? 'som-on' : ''}`} onClick={alternar}
+      title={ligado ? 'Som dos avisos ligado (clique para desligar)' : 'Som dos avisos desligado (clique para ligar)'}
+      aria-label={ligado ? 'Desligar som dos avisos' : 'Ligar som dos avisos'} aria-pressed={ligado}>
+      <Icon n={ligado ? 'som' : 'mudo'} />
+    </button>
   )
 }
 
@@ -66,6 +85,7 @@ export default function Layout({ children }) {
           </nav>
           <div className="usuario">
             <SinoNotificacao />
+            <BotaoSom />
             <div className="usuario-nome hide-sm">
               <strong>{perfil.nome}</strong>
               <small>{PAPEIS[perfil.papel]?.nome}</small>
