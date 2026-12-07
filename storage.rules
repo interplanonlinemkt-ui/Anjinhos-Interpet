@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Regras do armazenamento de fotos (Firebase Storage)
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /pedidos/{pedidoId}/{arquivo} {
+      allow read: if request.auth != null;
+
+      // Só imagens, até 15 MB cada
+      allow create: if request.auth != null
+        && request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      // Só o administrador apaga fotos (quando exclui um pedido)
+      allow delete: if request.auth != null
+        && firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.papel == 'admin';
+    }
+  }
+}
