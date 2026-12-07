@@ -12,11 +12,23 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-if (!config.apiKey) {
-  console.error('Firebase sem configuração: crie o arquivo .env.local a partir do .env.example')
+// Quais variáveis do .env.local estão faltando (aparece na tela de configuração)
+export const faltando = Object.entries({
+  VITE_FIREBASE_API_KEY: config.apiKey,
+  VITE_FIREBASE_AUTH_DOMAIN: config.authDomain,
+  VITE_FIREBASE_PROJECT_ID: config.projectId,
+  VITE_FIREBASE_STORAGE_BUCKET: config.storageBucket,
+  VITE_FIREBASE_APP_ID: config.appId,
+}).filter(([, v]) => !v || !String(v).trim()).map(([k]) => k)
+
+export const configurado = faltando.length === 0
+
+if (!configurado) {
+  console.error('Firebase sem configuração. Faltando no .env.local:', faltando.join(', '))
 }
 
-export const app = initializeApp(config)
-export const auth = getAuth(app)
-export const db = getFirestore(app)
-export const storage = getStorage(app)
+// Só inicia o Firebase com a configuração completa, para não quebrar o app.
+export const app = configurado ? initializeApp(config) : null
+export const auth = configurado ? getAuth(app) : null
+export const db = configurado ? getFirestore(app) : null
+export const storage = configurado ? getStorage(app) : null

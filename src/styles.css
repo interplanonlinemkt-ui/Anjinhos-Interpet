@@ -453,3 +453,9 @@ button.resumo-item:hover, .resumo-item.ativo { border-color: var(--st); border-l
   .avisos { left: 14px; right: 14px; bottom: 14px; }
   .aviso { max-width: none; }
 }
+
+/* ---------- Tela de configuração pendente ---------- */
+.config-pendente { max-width: 560px; margin: 24px; display: flex; flex-direction: column; gap: 12px; }
+.config-pendente h1 { font-size: 26px; }
+.config-pendente ul, .config-pendente ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; }
+.config-pendente code { background: var(--ip-lilac-soft); color: var(--ip-lilac-deep); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
