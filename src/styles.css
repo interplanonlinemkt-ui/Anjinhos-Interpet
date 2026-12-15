@@ -207,7 +207,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 }
 .mini-info.baixa { background: linear-gradient(transparent, rgba(160, 90, 10, .85)); font-weight: 600; }
 
-.produtos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.produtos { display: grid; grid-template-columns: minmax(0, 460px); gap: 12px; }
 .produto {
   display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; border-radius: var(--ip-r-md);
   border: 1.5px solid var(--ip-line); background: var(--ip-card); color: var(--ip-lilac-deep);

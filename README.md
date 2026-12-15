@@ -9,7 +9,7 @@ A vendedora registra o pedido com as fotos, e a produção recebe na hora, num q
 
 | Quem | O que faz |
 |---|---|
-| **Vendedora** | Registra o pedido (fotos, tutor, pet, Mural sim/não, entrega combinada, observações). Vê só os pedidos dela e o andamento. Pode corrigir os dados enquanto o pedido está "Recebido". |
+| **Vendedora** | Registra o pedido. Obrigatório: fotos e nome do pet. Opcional: nome e WhatsApp do tutor, Mural sim/não, entrega combinada e observações. O Anjinho está sempre incluso. Vê só os pedidos dela e o andamento. Pode corrigir os dados enquanto o pedido está "Recebido". |
 | **Produção** | Vê todos os pedidos, move entre as etapas, marca o Mural como colocado no memorial e faz anotações. |
 | **Administrador** | Tudo da produção, mais a tela **Equipe** (nome e papel de cada pessoa) e excluir pedidos. |
 
@@ -66,6 +66,15 @@ npm run deploy     # gera o build e publica no Firebase Hosting
 ```
 O endereço fica como `https://anjinho-interpet.web.app`. Dá para ligar um domínio próprio em **Hosting → Adicionar domínio personalizado** (ex.: `anjinho.interpetfuneraria.com.br`).
 
+### 7. Publicar no GitHub Pages (alternativa ao Firebase Hosting)
+O workflow `.github/workflows/deploy.yml` faz o build e publica sozinho a cada push na `main`.
+1. **Settings → Pages → Build and deployment → Source:** escolha **GitHub Actions**.
+2. **Settings → Secrets and variables → Actions → New repository secret:** crie os 6 secrets com os mesmos nomes e valores do `.env.local` (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`).
+3. Faça um push (ou rode o workflow em **Actions → Publicar no GitHub Pages → Run workflow**).
+4. No Firebase, em **Authentication → Configurações → Domínios autorizados**, adicione `interplanonlinemkt-ui.github.io`. Sem isso, o "Esqueci minha senha" e outros fluxos de login reclamam do domínio.
+
+O site fica em `https://interplanonlinemkt-ui.github.io/NOME-DO-REPO/`. A subpasta é preenchida sozinha pelo workflow (`VITE_BASE`).
+
 ## Estrutura
 
 ```
@@ -91,7 +100,7 @@ src/
 ```
 usuarios/{uid}      nome, email, papel (vendedora | producao | admin)
 pedidos/{id}        codigo, numero, status, tutor{nome, telefone},
-                    pet{nome, especie, especieOutro, nascimento, partida},
+                    pet{nome, especie, especieOutro},
                     produtos{anjinho, mural}, muralNoMemorial, entregaPrevista,
                     observacoes, fotos[{caminho, url, nome, tamanho}],
                     arteFinal{link, por, em},

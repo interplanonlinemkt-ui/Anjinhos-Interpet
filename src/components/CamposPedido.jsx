@@ -5,7 +5,7 @@ import Icon from './Icon'
 
 export const vazio = () => ({
   tutor: { nome: '', telefone: '' },
-  pet: { nome: '', especie: 'Cachorro', especieOutro: '', nascimento: '', partida: '' },
+  pet: { nome: '', especie: 'Cachorro', especieOutro: '' },
   produtos: { anjinho: true, mural: false },
   entregaPrevista: '',
   observacoes: '',
@@ -13,8 +13,8 @@ export const vazio = () => ({
 
 export function validar(d) {
   const e = {}
-  if (!d.tutor.nome.trim()) e.tutorNome = 'Informe o nome do tutor.'
-  if (d.tutor.telefone.replace(/\D/g, '').length < 10) e.tutorTelefone = 'Informe o telefone com DDD.'
+  const digitos = d.tutor.telefone.replace(/\D/g, '')
+  if (digitos && digitos.length < 10) e.tutorTelefone = 'Telefone incompleto: inclua o DDD (ou deixe em branco).'
   if (!d.pet.nome.trim()) e.petNome = 'Informe o nome do pet.'
   if (d.pet.especie === 'Outro' && !d.pet.especieOutro.trim()) e.especieOutro = 'Qual é o animal?'
   return e
@@ -37,13 +37,12 @@ export default function CamposPedido({ dados, setDados, erros = {} }) {
       <fieldset className="bloco">
         <legend>Família</legend>
         <div className="grade-2">
-          <label className={`campo ${erros.tutorNome ? 'com-erro' : ''}`}>
-            <span>Nome do tutor *</span>
+          <label className="campo">
+            <span>Nome do tutor <em>(opcional)</em></span>
             <input value={dados.tutor.nome} onChange={(e) => set('tutor', 'nome', e.target.value)} autoComplete="off" />
-            {erros.tutorNome && <small className="erro-txt">{erros.tutorNome}</small>}
           </label>
           <label className={`campo ${erros.tutorTelefone ? 'com-erro' : ''}`}>
-            <span>WhatsApp do tutor *</span>
+            <span>WhatsApp do tutor <em>(opcional)</em></span>
             <input inputMode="tel" placeholder="(18) 99999-9999" value={dados.tutor.telefone}
               onChange={(e) => set('tutor', 'telefone', mascaraTelefone(e.target.value))} />
             {erros.tutorTelefone && <small className="erro-txt">{erros.tutorTelefone}</small>}
@@ -77,29 +76,16 @@ export default function CamposPedido({ dados, setDados, erros = {} }) {
               {erros.especieOutro && <small className="erro-txt">{erros.especieOutro}</small>}
             </label>
           )}
-          <label className="campo">
-            <span>Data de nascimento <em>(opcional)</em></span>
-            <input type="date" value={dados.pet.nascimento} onChange={(e) => set('pet', 'nascimento', e.target.value)} />
-          </label>
-          <label className="campo">
-            <span>Data da partida <em>(opcional)</em></span>
-            <input type="date" value={dados.pet.partida} onChange={(e) => set('pet', 'partida', e.target.value)} />
-          </label>
         </div>
       </fieldset>
 
       <fieldset className="bloco">
-        <legend>Produtos</legend>
+        <legend>Mural</legend>
         <div className="produtos">
-          <div className="produto fixo">
-            <Icon n="heart" size={22} />
-            <div><strong>Anjinho</strong><span className="muted small">Porta-retrato com a arte do pet · sempre incluso</span></div>
-            <Icon n="check" size={18} className="produto-check" />
-          </div>
           <button type="button" className={`produto ${dados.produtos.mural ? 'ativo' : ''}`} aria-pressed={dados.produtos.mural}
             onClick={() => set('produtos', 'mural', !dados.produtos.mural)}>
             <Icon n="polaroid" size={22} />
-            <div><strong>Mural</strong><span className="muted small">Foto polaroid que fica no memorial da Interpet</span></div>
+            <div><strong>A família escolheu o Mural</strong><span className="muted small">Foto polaroid que fica no memorial da Interpet</span></div>
             <span className="interruptor" aria-hidden="true" />
           </button>
         </div>

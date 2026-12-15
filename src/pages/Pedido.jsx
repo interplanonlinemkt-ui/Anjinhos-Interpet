@@ -216,15 +216,15 @@ export default function Pedido() {
                 <h2 className="card-titulo">Dados do pedido</h2>
                 {podeEditar && (
                   <button className="btn btn-ghost btn-sm" onClick={() => setEdicao({
-                    tutor: { ...p.tutor }, pet: { nascimento: '', partida: '', especieOutro: '', ...p.pet },
+                    tutor: { nome: '', telefone: '', ...p.tutor }, pet: { especieOutro: '', ...p.pet },
                     produtos: { ...p.produtos }, entregaPrevista: p.entregaPrevista || '', observacoes: p.observacoes || '',
                   })}><Icon n="edit" size={15} /> Editar</button>
                 )}
               </div>
               <dl className="dados">
-                <dt>Tutor</dt><dd>{p.tutor?.nome}</dd>
+                <dt>Tutor</dt><dd>{p.tutor?.nome || <span className="muted">Não informado</span>}</dd>
                 <dt>WhatsApp</dt>
-                <dd>{zap ? <a href={zap} target="_blank" rel="noreferrer" className="link-zap"><Icon n="phone" size={14} /> {p.tutor.telefone}</a> : p.tutor?.telefone}</dd>
+                <dd>{zap ? <a href={zap} target="_blank" rel="noreferrer" className="link-zap"><Icon n="phone" size={14} /> {p.tutor.telefone}</a> : (p.tutor?.telefone || <span className="muted">Não informado</span>)}</dd>
                 <dt>Pet</dt><dd>{p.pet?.nome} · {especie}</dd>
                 {p.pet?.nascimento && <><dt>Nascimento</dt><dd>{dataInput(p.pet.nascimento)}</dd></>}
                 {p.pet?.partida && <><dt>Partida</dt><dd>{dataInput(p.pet.partida)}</dd></>}

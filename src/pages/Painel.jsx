@@ -155,7 +155,7 @@ export default function Painel() {
                 <tr key={p.id}>
                   <td><Link to={`/pedido/${p.id}`} className="codigo">{p.codigo}</Link></td>
                   <td><Link to={`/pedido/${p.id}`}><strong>{p.pet?.nome}</strong></Link></td>
-                  <td>{p.tutor?.nome}</td>
+                  <td>{p.tutor?.nome || <span className="muted">—</span>}</td>
                   <td><span className={`status st-${p.status}`}>{STATUS_POR_ID[p.status]?.nome}</span>{atrasado(p) && <span className="selo selo-alerta">Atrasado</span>}</td>
                   <td>{p.produtos?.mural ? <SeloMural pedido={p} /> : <span className="muted">—</span>}</td>
                   <td>{p.arteFinal?.link ? <a className="link-arte" href={p.arteFinal.link} target="_blank" rel="noreferrer"><Icon n="file" size={14} /> Abrir</a> : <span className="muted">—</span>}</td>

@@ -28,7 +28,7 @@ export default function CartaoPedido({ pedido: p, aoAvancar, compacto }) {
         <div className="cartao-info">
           <span className="codigo">{p.codigo}</span>
           <strong className="pet-nome">{p.pet?.nome}</strong>
-          <span className="muted small">{p.pet?.especie === 'Outro' ? p.pet?.especieOutro || 'Outro' : p.pet?.especie} · {p.tutor?.nome}</span>
+          <span className="muted small">{[p.pet?.especie === 'Outro' ? p.pet?.especieOutro || 'Outro' : p.pet?.especie, p.tutor?.nome].filter(Boolean).join(' · ')}</span>
         </div>
       </Link>
       {!compacto && (
