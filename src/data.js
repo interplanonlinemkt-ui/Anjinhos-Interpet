@@ -35,6 +35,9 @@ export async function carregarPerfil(user) {
 
 export const atualizarNome = (uid, nome) => updateDoc(doc(db, 'usuarios', uid), { nome: nome.trim() })
 
+// Guarda se a pessoa marcou "Não mostrar novamente" no tutorial
+export const marcarTutorial = (uid, visto) => updateDoc(doc(db, 'usuarios', uid), { tutorialVisto: !!visto })
+
 // ---------- Pedidos ----------
 
 const ordenar = (lista) =>

@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { PedidosProvider, usePedidos } from '../pedidos'
-import { sair } from '../data'
+import { sair, marcarTutorial } from '../data'
 import { PAPEIS } from '../constants'
 import { asset } from '../util'
 import Icon from './Icon'
+import Tutorial from './Tutorial'
 import { somLigado, definirSom, prepararSom, tocarAviso } from '../som'
 
 function Avisos() {
@@ -67,7 +68,16 @@ function Marca() {
 }
 
 export default function Layout({ children }) {
-  const { perfil } = useAuth()
+  const { perfil, atualizarPerfil } = useAuth()
+  // Abre sozinho a cada acesso, até a pessoa marcar "Não mostrar novamente"
+  const [tutorial, setTutorial] = useState(() => !perfil.tutorialVisto)
+
+  async function fecharTutorial(naoMostrar) {
+    setTutorial(false)
+    if (naoMostrar === !!perfil.tutorialVisto) return
+    atualizarPerfil({ tutorialVisto: naoMostrar })
+    try { await marcarTutorial(perfil.uid, naoMostrar) } catch (e) { console.error(e) }
+  }
 
   return (
     <PedidosProvider>
@@ -86,6 +96,7 @@ export default function Layout({ children }) {
           <div className="usuario">
             <SinoNotificacao />
             <BotaoSom />
+            <button className="icon-btn" onClick={() => setTutorial(true)} title="Como usar o sistema" aria-label="Abrir tutorial"><Icon n="ajuda" /></button>
             <div className="usuario-nome hide-sm">
               <strong>{perfil.nome}</strong>
               <small>{PAPEIS[perfil.papel]?.nome}</small>
@@ -96,6 +107,7 @@ export default function Layout({ children }) {
       </header>
       <main className="conteudo">{children}</main>
       <Avisos />
+      {tutorial && <Tutorial perfil={perfil} aoFechar={fecharTutorial} />}
     </PedidosProvider>
   )
 }

@@ -17,6 +17,8 @@ A vendedora registra o pedido com as fotos, e a produção recebe na hora, num q
 
 **Arte final:** ao mover um pedido para **Pronto**, o sistema pede o link do Google Drive do PDF da arte final. A vendedora vê os botões **Abrir arte** e **Baixar PDF** (download direto) no cartão e no pedido. Antes de colar o link, deixe o arquivo como *Compartilhar → Acesso geral → Qualquer pessoa com o link* (ou restrito à organização, se todos usam a conta da empresa). A produção pode anexar ou trocar o link a qualquer momento depois que o pedido entra em produção.
 
+**Tutorial:** abre sozinho quando a pessoa entra, com passos diferentes para vendedora e produção. Ele continua aparecendo a cada acesso até a pessoa marcar "Não mostrar novamente" no último passo. Essa escolha fica salva no perfil (`tutorialVisto`), então vale em qualquer aparelho. O botão "?" no cabeçalho reabre o tutorial quando quiser.
+
 **Avisos:** a produção recebe um aviso na tela quando chega pedido novo, e a vendedora quando a arte de um pedido dela fica pronta. Clicando em "Ativar avisos", o aviso também aparece no navegador. A aba mostra quantos pedidos aguardam produção, por exemplo: `(3) Anjinho · Interpet`.
 
 **Outros detalhes:** número sequencial (ANJ-0001), alerta de foto com resolução baixa para impressão, filtro de Murais pendentes e de pedidos atrasados, busca, quadro ou lista, link direto para o WhatsApp do tutor.
@@ -98,7 +100,7 @@ src/
 ## Banco de dados
 
 ```
-usuarios/{uid}      nome, email, papel (vendedora | producao | admin)
+usuarios/{uid}      nome, email, papel (vendedora | producao | admin), tutorialVisto
 pedidos/{id}        codigo, numero, status, tutor{nome, telefone},
                     pet{nome, especie, especieOutro},
                     produtos{anjinho, mural}, muralNoMemorial, entregaPrevista,

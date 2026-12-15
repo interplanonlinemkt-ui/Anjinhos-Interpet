@@ -18,8 +18,8 @@ service cloud.firestore {
       allow read: if logado() && (request.auth.uid == uid || admin());
       // No primeiro login a pessoa cria o próprio perfil, sempre como vendedora
       allow create: if logado() && request.auth.uid == uid && request.resource.data.papel == 'vendedora';
-      // Admin altera nome e papel; cada pessoa só pode mudar o próprio nome
-      allow update: if admin() || (logado() && request.auth.uid == uid && mudou().hasOnly(['nome']));
+      // Admin altera nome e papel; cada pessoa só muda o próprio nome e a preferência do tutorial
+      allow update: if admin() || (logado() && request.auth.uid == uid && mudou().hasOnly(['nome', 'tutorialVisto']));
       allow delete: if admin();
     }
 

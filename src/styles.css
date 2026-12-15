@@ -394,6 +394,24 @@ button.resumo-item:hover, .resumo-item.ativo { border-color: var(--st); border-l
 .dica.alerta-leve { background: var(--ip-warn-soft); color: var(--ip-warn); }
 @keyframes aparecer { from { opacity: 0; } }
 
+/* ---------- Tutorial ---------- */
+.tutorial { position: relative; width: min(520px, 100%); text-align: center; align-items: center; padding: 34px 32px 26px; gap: 10px; }
+.tutorial:focus { outline: none; }
+.tut-fechar { position: absolute; top: 12px; right: 12px; }
+.tut-contador { font-size: 13px; font-weight: 600; color: var(--ip-lilac-deep); }
+.tut-icone { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--ip-lilac-soft); color: var(--ip-lilac-deep); margin: 4px 0 4px; box-shadow: 0 0 0 8px var(--ip-lilac-tint); }
+.tutorial h2 { font-size: 22px; }
+.tut-texto { color: var(--ip-muted); font-size: 15px; line-height: 1.6; max-width: 42ch; min-height: 72px; }
+.tut-amostras { background: var(--ip-lilac-tint); border: 1px dashed var(--ip-lilac-mid); border-radius: var(--ip-r-md); padding: 16px; width: 100%; display: flex; justify-content: center; }
+.tut-amostra { pointer-events: none; }
+.tut-linha { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; color: var(--ip-muted); }
+.tut-etapas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; color: var(--ip-muted); }
+.tut-pontos { display: flex; gap: 8px; margin: 6px 0 2px; }
+.tut-pontos button { width: 10px; height: 10px; border-radius: 999px; border: 0; padding: 0; background: var(--ip-line); transition: width .25s, background .25s; }
+.tut-pontos button.ativo { width: 28px; background: var(--ip-lilac-deep); }
+.tut-marcar { margin-top: 4px; }
+.tut-acoes { width: 100%; justify-content: space-between; margin-top: 8px; }
+
 /* ---------- Equipe ---------- */
 .equipe { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 .papeis-legenda { margin: 6px 0 14px; padding: 14px 18px 14px 34px; background: var(--ip-card); border-radius: var(--ip-r-md); box-shadow: var(--ip-shadow-card); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
@@ -451,6 +469,10 @@ button.resumo-item:hover, .resumo-item.ativo { border-color: var(--st); border-l
   .etapas strong { font-size: 12px; }
   .dados { grid-template-columns: 95px 1fr; }
   .modal { padding: 22px; }
+  .tutorial { padding: 30px 20px 20px; }
+  .tut-acoes { flex-direction: row !important; }
+  .tut-acoes .btn { width: auto !important; flex: 1; }
+  .tut-texto { min-height: 0; }
   .modal .linha-acoes { flex-direction: column-reverse; }
   .modal .linha-acoes .btn { width: 100%; }
   .avisos { left: 14px; right: 14px; bottom: 14px; }
